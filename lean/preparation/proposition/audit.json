@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "空类型若被纳入便无从提供见证。单点类型满足非空要求，其唯一定向关系无弧，唯一顶点的两个邻域都空。",
+      "clause": "finite-nonempty-vertex-set",
+      "conclusion": "在这一完整定义域内，每个满足定向假设的邻接关系都必须有一个符合基数不等式的顶点。",
+      "definitions": "顶点属于同一个类型 V。有限类型实例枚举全体顶点，可判等实例支持有限集合运算，非空实例提供至少一个顶点。",
+      "dependencies": "Mathlib 的 Fintype、DecidableEq 和 Nonempty 提供所需类型与实例。任意有限图也可沿双射搬运到 Fin n。",
+      "hypotheses": "有限且非空来自自然语言及上游主定理。每个数学有限集都可用适当的有限类型与这些实例表示，顶点可判等没有缩小图的范围。",
+      "nonvacuity": "以三元素类型上的有向三角形为例，存在合法且每点都有出弧的输入，定向假设和存在结论都有实际内容。",
+      "quantifiers": "外层全称先选顶点类型和相应实例，再选任意二元邻接关系。满足定向性后，每个图各自选取存在量词的见证顶点。",
+      "scope_and_credit": "固定题库第 62 至 68 行明示任意非空有限定向图。Sullivan 综述的定义节给出默认有限约定，猜想 3.1 把一般命题归于 Seymour。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "允许不同顶点互不邻接，也允许底层图不连通。自环或一对相反弧都会使该输入失去定向资格。",
+      "clause": "orientation",
+      "conclusion": "通过这两个定向条件的图才需提供见证。任意一对顶点之间允许没有弧，因此含缺边的图仍在结论内。",
+      "definitions": "命题值关系只记录某条有向弧是否存在。自环条件排除对角线，反向弧条件使两个不同顶点间的邻接最多取一个方向。",
+      "dependencies": "这一对应依赖 Digraph 的邻接字段和命题逻辑。由上游的图取邻接关系，再用任意关系构造图，两个方向的前提相同。",
+      "hypotheses": "Lean 的两个连续前提等价于上游 IsOriented 的两项合取。可将两项合取分别传入，也可将连续前提重新配成合取。",
+      "nonvacuity": "删去有向三角形的一条弧所得三顶点有向路径满足两项前提，且其两端顶点之间没有弧。",
+      "quantifiers": "第一项全称约束每个顶点，第二项全称约束每个有序顶点对。反向弧的禁止对顶点对的两种排列都成立。",
+      "scope_and_credit": "上游第 45 至 47 行和 Sullivan 对简单有向图无自环、无二圈的要求一致。Dean 的锦标赛情形额外要求每对不同顶点之间都有弧。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "只有从 w 到 v 的入弧时，w 不进入 v 的第一出邻域。汇点的第一出邻域是空集，对应左边为零。",
+      "clause": "first-out-neighborhood",
+      "conclusion": "该集合的自然数基数在不等式左边，表示第一出邻域的大小。右边使用同一顶点的第二出邻域。",
+      "definitions": "全体顶点的有限集合保留从 v 有出弧到达的 w。基数是不同终点的个数，出弧方向由关系的两个参数顺序确定。",
+      "dependencies": "Finset.univ 的成员是全体顶点，Finset.filter 的成员由邻接谓词确定，Finset.card 对筛选结果计数。classical 提供所需判定。",
+      "hypotheses": "Fintype 令全体顶点可枚举。无自环保证起点不进入第一出邻域，筛选条件本身只检查从起点发出的弧。",
+      "nonvacuity": "在三顶点有向路径的起点，第一出邻域恰含中间顶点，左边为一。这直接体现入弧与出弧方向的区别。",
+      "quantifiers": "选定同一个候选顶点 v 后，筛选以全体顶点为取值范围的终点 w。候选顶点的存在量词在两边的计数之外。",
+      "scope_and_credit": "上游第 49 至 51 行的 outNeighbors 与此处筛选相同。Sullivan 定义节将第一出邻域定义为最短有向距离为一的顶点集合。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若同时存在 v 到 w 的直接弧和经 u 到 w 的两步路，w 仍只属于第一出邻域。不可达顶点因无中间见证而不被计入。",
+      "clause": "second-out-neighborhood",
+      "conclusion": "满足谓词的终点恰组成同一 v 的第二出邻域，右侧计数因此与原文的最短有向距离约定相符。",
+      "definitions": "两条弧给出长度为二的有向路，排除 w 等于 v 及直接出弧，便同时排除距离为零和一。反过来最短有向距离为二也满足三个筛选条件。",
+      "dependencies": "Lean 直接用顶点不等、邻接否定和存在量词描述有向距离二。以长度为零、一、二的路径定义即可从两边推出等价性。",
+      "hypotheses": "关系使用同一个定向图的弧。无自环确保两条弧连接不同顶点，禁止反向成对弧也排除两步回到起点。",
+      "nonvacuity": "在恰有两条弧的三顶点有向路径中，从起点看到的第二出邻域恰含末端。补上直达弧后，末端移出第二出邻域。",
+      "quantifiers": "终点 w 取遍全体顶点。对每一个通过筛选的 w，存在可随 w 变化的中间顶点 u，使两条弧按顺序衔接。",
+      "scope_and_credit": "上游第 53 至 57 行逐项明示三个筛选条件。OpenAI 定理 1.1 的定义和 Bourneuf 等人引言也按最短有向距离二计数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "四个顶点中若起点各向两个中间点连弧，且两个中间点各向同一终点连弧，则在起点处左侧为二、右侧为一。",
+      "clause": "distinct-vertex-count",
+      "conclusion": "比较的是两类不同顶点的自然数个数。若多个中间顶点通向同一合格终点，右侧仍只为该终点贡献一。",
+      "definitions": "两个邻域都由全体顶点的 Finset 筛选得出。Finset 的基数按不同元素计，一个终点可有多个两步路见证。",
+      "dependencies": "Mathlib 的 Finset.filter 保留集合的无重复性质，Finset.card 给出集合基数，路径的存在性只作为筛选谓词。",
+      "hypotheses": "Fintype 提供有限顶点集合，DecidableEq 支持有限集合中的成员和相等性处理。图允许多条路径共享同一终点。",
+      "nonvacuity": "四顶点例子满足定向性并实际区分终点计数与路径计数。图中另有汇点作为见证，说明原题只要求某个顶点。",
+      "quantifiers": "每侧先遍历终点 w 再计数。第二侧的中间顶点 u 只通过存在量词影响成员资格，选中终点后无需选定或计量中间顶点。",
+      "scope_and_credit": "上游两级邻域的 Finset 定义直接确保计数口径。OpenAI 预印本引言明确说明终点有多条可达路径时仍只计一次。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "两边相等可成立。有向三角形的每个顶点都以一对一达到等号，单点无弧图以零对零达到等号。",
+      "clause": "existential-cardinality-inequality",
+      "conclusion": "原文的第二邻域至少和第一邻域一样大，等价于 Lean 中第一基数小于等于第二基数。经典逻辑下否定恰要求一个合法图，其每个顶点的第二基数都严格小于第一基数。",
+      "definitions": "两级出邻域都由同一个邻接关系和同一个候选顶点定义。比较用自然数上的非严格次序。",
+      "dependencies": "消去外层全称和蕴含的否定并用自然数全序，即得反例刻画。OpenAI 固定声明可由 IsOriented、GoodVertex 和两个邻域定义直接对齐。",
+      "hypotheses": "原问所用前提为有限、非空、无自环和无反向成对弧。闭合 Prop 逐一绑定所有顶点类型、实例、邻接关系及顶点变量。",
+      "nonvacuity": "一个图中的某个顶点可以失败，例如三顶点传递锦标赛的源点，图仍可能由汇点见证。否证需同一图中全部候选顶点失效。",
+      "quantifiers": "先固定任意一个非空有限定向图，再存在一个可依图而异的顶点。这个见证同时决定两个邻域。",
+      "scope_and_credit": "Seymour 的一般猜想既不限制顶点数或最小出度，也不折减比较系数。2026 年 OpenAI 定理 1.1 与 Bourneuf 等人的推论 3 均给出全范围肯定结论。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bb31149244de968ba84f0cb220654ef47863f23bde5c01f61bc68fca1392b217",
+  "repository": "lean4human/L4H-20261213-195254-AABA-SeymourSecondNeighborhoodConjecture",
+  "reviewer_operation": "site-review-WIxIpP0C0qYVYNdWjD7ctTFIxb0rYCtH-p4iDf3jS_g",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "已核对登记 blob 对应的 Formal Conjectures 固定 Lean 第 45 至 69 行，以及 Sullivan 的 arXiv:math/0605646v1 定义节和猜想 3.1。上游 Digraph 与冻结邻接关系可双向转换，定向性及两级出邻域成员条件逐项相同，因此证明冻结目标或其否定分别回答整个原问。上游第 71 至 130 行的锦标赛、最小出度至多六、常数因子下界及汇点各有独立声明，均未充当主目标。Dean 与 Latka 的 1995 年书目摘要将一般命题归于 Seymour，并将锦标赛问题归于 Dean。Bai、Li、Park 的固定版确认提出年份为 1990。Sullivan 引文采用 arXiv 摘要页的目录题名，固定 HTML 和 PDF 正文首页将 Results 与 Problems 的顺序对调，同一版本号和已核验的猜想锚点可以定位原文。OpenAI 署期 2026 年 9 月 23 日的预印本定理 1.1 由命题 2.1 与 4.1 给出完整肯定结论，固定 Lean 中 exists_goodVertex 经展开 Model.lean 的 IsOriented、GoodVertex 及两级邻域定义也覆盖同一全范围。Bourneuf、Charbit、Coulomb、Thomassé 的固定版推论 3 沿用 OpenAI 归约并给出完整结论。图论和组合数学与上游 AMS 5 及早期书目的有向图与锦标赛分类相符，原问的猜想性质与后续证明分别记录。冻结原稿及管理响应的英中文题面与假设逐字一致，KaTeX 0.19.1 对四组各十五处公式完成渲染。此次为来源和命题范围审核，Lean 目标准入及证明验收由题仓正式 CI 回执判定。",
+  "source_digest": "538da375bce82b16caac6e88feb71b77a4fff40c2f15487844a014ceb3342e1e",
+  "target_id": "proposition"
+}

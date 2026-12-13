@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "An oriented graph here has a nonempty finite vertex set.",
+      "id": "finite-nonempty-vertex-set",
+      "lean_fragment": "∀ (V : Type) [Fintype V] [DecidableEq V] [Nonempty V] (r : V → V → Prop),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "图没有自环，任意两个不同顶点之间至多有一条弧，方向不限。",
+      "id": "orientation",
+      "lean_fragment": "(∀ v : V, ¬ r v v) →\n  (∀ u v : V, r u v → ¬ r v u) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The first out-neighborhood $N^{+}(v)$ is the set of vertices $w$ with $v\\to w$.",
+      "id": "first-out-neighborhood",
+      "lean_fragment": "(Finset.univ.filter (fun w : V => r v w)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The second out-neighborhood $N^{++}(v)$ is the set of vertices $w$ at directed distance exactly $2$ from $v$. Equivalently, $w\\ne v$, there is no arc $v\\to w$, and there is a vertex $u$ with $v\\to u$ and $u\\to w$.",
+      "id": "second-out-neighborhood",
+      "lean_fragment": "(fun w : V => w ≠ v ∧ ¬ r v w ∧ ∃ u : V, r v u ∧ r u w)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "每个顶点只计一次。",
+      "id": "distinct-vertex-count",
+      "lean_fragment": "(Finset.univ.filter (fun w : V => r v w)).card ≤\n        (Finset.univ.filter\n          (fun w : V => w ≠ v ∧ ¬ r v w ∧ ∃ u : V, r v u ∧ r u w)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does every nonempty finite oriented graph contain a vertex $v$ whose second out-neighborhood has at least as many vertices as its first out-neighborhood?\n\n$$\\lvert N^{++}(v)\\rvert \\ge \\lvert N^{+}(v)\\rvert.$$",
+      "id": "existential-cardinality-inequality",
+      "lean_fragment": "∃ v : V, (by\n    classical\n    exact\n      (Finset.univ.filter (fun w : V => r v w)).card ≤\n        (Finset.univ.filter\n          (fun w : V => w ≠ v ∧ ¬ r v w ∧ ∃ u : V, r v u ∧ r u w)).card)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3fb03d480153830e212a5185c843613e59e99ff0",
+  "reading": {
+    "en": {
+      "contribution": "The Lean4Human entry states the original conjecture as a closed proposition over every nonempty finite vertex type and every oriented adjacency relation. It makes the shortest directed distance convention explicit so a proof or a counterexample addresses the entire original question.",
+      "credit": "Paul Seymour proposed the general conjecture. Nathaniel Dean and Brenda J. Latka recorded it. David C. Fisher proved Dean’s tournament case, and Frédéric Havet and Stéphan Thomassé later gave a different proof. OpenAI published a full proof and a Lean formalization. Romain Bourneuf, Pierre Charbit, Samuel Coulomb and Stéphan Thomassé gave an alternative proof using the OpenAI reduction. Their paper credits Claude Fable with finding the argument after the authors suggested a downward induction.",
+      "motivation": "The conjecture asks whether every nonempty finite oriented graph has a vertex whose second out-neighborhood is at least as large as its first. It compares local expansion by counting distinct vertices at their shortest directed distance.",
+      "statement": "Does every nonempty finite oriented graph contain a vertex $v$ whose second out-neighborhood has at least as many vertices as its first out-neighborhood?\n\n$$\\lvert N^{++}(v)\\rvert \\ge \\lvert N^{+}(v)\\rvert.$$",
+      "title": "Seymour’s Second Neighborhood Conjecture"
+    },
+    "zh": {
+      "contribution": "Lean4Human 条目将原猜想写成覆盖任意非空有限顶点类型和任意定向邻接关系的闭合命题。条目明确按最短有向距离计算两级出邻域，使证明或反例能回答完整原问。",
+      "credit": "保罗·西摩提出一般猜想，Nathaniel Dean 和 Brenda J. Latka 留下早期记载。David C. Fisher 证明了 Dean 提出的锦标赛情形，Frédéric Havet 和 Stéphan Thomassé 随后给出另一种证明。OpenAI 发表了完整证明和 Lean 形式化。Romain Bourneuf、Pierre Charbit、Samuel Coulomb 和 Stéphan Thomassé 沿用 OpenAI 的归约给出替代证明。该文说明，作者提出向下归纳的思路后，Claude Fable 找到了文中的论证。",
+      "motivation": "西摩第二邻域猜想询问，任意非空有限定向图中是否都存在一个顶点，其第二出邻域至少与第一出邻域一样大。它按最短有向距离统计不同顶点，用来比较图在一个顶点处的局部扩张。",
+      "statement": "任意非空有限定向图是否都有一个顶点 $v$，使它的第二出邻域至少和第一出邻域一样大？\n\n$$\\lvert N^{++}(v)\\rvert \\ge \\lvert N^{+}(v)\\rvert.$$",
+      "title": "西摩第二邻域猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-195254-AABA-SeymourSecondNeighborhoodConjecture",
+  "review_scope": {
+    "boundary_cases": "空图排除，单点与无弧图两侧为零。允许等号。任意有直达弧的终点在第二邻域排除，多个中间点通往同一终点只计一次。",
+    "correspondence": {
+      "conclusion": "每个合法图都要求存在同一个顶点，其第一出邻域的自然数基数小于等于第二出邻域。定理结论与题面倒写的比较方向一致。",
+      "correspondence": "从上游到冻结目标，把任意关系装入 Digraph 并以经典逻辑补上关系可判定。反向取上游图的邻接，并将 IsOriented 两项拆开。成员谓词相同使两边的基数及见证条件一致，关系的不同判定实例不改变集合成员。",
+      "definitions": "用上游 Digraph 的邻接字段作为冻结关系，由冻结关系也可构成上游的 Digraph。两边都从全体顶点中筛出一步可达的终点和最短有向距离恰为二的终点。",
+      "hypotheses": "有限、非空、无自环、无相反弧逐一保留。合取改为连续的两个前提，上游邻接可判定参数在冻结目标里由 classical 提供。",
+      "reviewer": "site-review-WIxIpP0C0qYVYNdWjD7ctTFIxb0rYCtH-p4iDf3jS_g",
+      "scope": "核对主猜想与其否定。肯定需要所有合法图各有见证，否定需要一个合法图的每个顶点都失败。固定源另列的锦标赛、最小出度至多六、常数比例下界及汇点条目是不同范围的结果。",
+      "source_statement": "Formal Conjectures 固定提交第 59 至 69 行询问任意非空有限定向图是否有第二出邻域至少一样大的顶点。Sullivan 固定版第三节猜想 3.1 提供独立的原问依据，定义节补明有限与距离约定。"
+    },
+    "dependencies": "冻结目标只导入 Mathlib，使用有限集合、类型实例、经典可判定性与自然数次序。OpenAI 固定定理和两篇书面证明提供外部数学依据。",
+    "domains": "任意有限、非空的顶点集和其上的定向邻接关系，允许缺边和不连通。任意数学有限顶点集均可沿有限编号双射表示，Lean 的 Type 宇宙和可判等实例足以表达该范围。",
+    "nonvacuity": "有向三角形满足前提，三个顶点的两级出邻域各有一个成员。三顶点传递锦标赛的源点不满足比较，汇点满足，显示存在量词确实影响结论。",
+    "preparer": "site-publication-3fb03d480153830e212a5185c843613e59e99ff0",
+    "reviewer": "site-review-WIxIpP0C0qYVYNdWjD7ctTFIxb0rYCtH-p4iDf3jS_g",
+    "source_sha256": "538da375bce82b16caac6e88feb71b77a4fff40c2f15487844a014ceb3342e1e",
+    "target_digest": "7442556b160faf45388a25055e7dbf6b4349a4a75f205a272c62303e9a567264"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Seymour"
+    ],
+    "locator": "Dean and Latka, Congressus Numerantium 109, pages 73–80, zbMATH 0904.05034, author summary, second paragraph. Sullivan, arXiv:math/0605646v1, Section 3, Conjecture 3.1. Formal Conjectures, Seymour Second Neighborhood Conjecture, lines 45–69.",
+    "path": "README.md",
+    "prior_credit": "Paul Seymour posed the oriented-graph conjecture. Nathaniel Dean and Brenda J. Latka recorded it. Dean posed its tournament case, which David C. Fisher proved in 1996 and Frédéric Havet and Stéphan Thomassé proved by a different method in 2000. OpenAI provided a full written proof and a Lean formalization in 2026. Romain Bourneuf, Pierre Charbit, Samuel Coulomb and Stéphan Thomassé subsequently gave an alternative written proof that uses the OpenAI reduction.",
+    "revision": "3fb03d480153830e212a5185c843613e59e99ff0",
+    "sha256": "538da375bce82b16caac6e88feb71b77a4fff40c2f15487844a014ceb3342e1e"
+  },
+  "source_digest": "538da375bce82b16caac6e88feb71b77a4fff40c2f15487844a014ceb3342e1e",
+  "sources": {
+    "README.md": {
+      "sha256": "538da375bce82b16caac6e88feb71b77a4fff40c2f15487844a014ceb3342e1e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ (V : Type) [Fintype V] [DecidableEq V] [Nonempty V] (r : V → V → Prop),\n  (∀ v : V, ¬ r v v) →\n  (∀ u v : V, r u v → ¬ r v u) →\n  ∃ v : V, (by\n    classical\n    exact\n      (Finset.univ.filter (fun w : V => r v w)).card ≤\n        (Finset.univ.filter\n          (fun w : V => w ≠ v ∧ ¬ r v w ∧ ∃ u : V, r v u ∧ r u w)).card)\n\n)\n",
+    "state": "preparing",
+    "target_digest": "7442556b160faf45388a25055e7dbf6b4349a4a75f205a272c62303e9a567264"
+  },
+  "target_id": "proposition"
+}

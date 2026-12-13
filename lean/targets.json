@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "7442556b160faf45388a25055e7dbf6b4349a4a75f205a272c62303e9a567264",
-      "source": {
-        "revision": "3fb03d480153830e212a5185c843613e59e99ff0",
-        "path": "README.md",
-        "sha256": "538da375bce82b16caac6e88feb71b77a4fff40c2f15487844a014ceb3342e1e",
-        "authors": [
-          "Paul Seymour"
-        ],
-        "locator": "Dean and Latka, Congressus Numerantium 109, pages 73–80, zbMATH 0904.05034, author summary, second paragraph. Sullivan, arXiv:math/0605646v1, Section 3, Conjecture 3.1. Formal Conjectures, Seymour Second Neighborhood Conjecture, lines 45–69.",
-        "prior_credit": "Paul Seymour posed the oriented-graph conjecture. Nathaniel Dean and Brenda J. Latka recorded it. Dean posed its tournament case, which David C. Fisher proved in 1996 and Frédéric Havet and Stéphan Thomassé proved by a different method in 2000. OpenAI provided a full written proof and a Lean formalization in 2026. Romain Bourneuf, Pierre Charbit, Samuel Coulomb and Stéphan Thomassé subsequently gave an alternative written proof that uses the OpenAI reduction."
-      },
       "reading": {
         "en": {
           "statement": "Does every nonempty finite oriented graph contain a vertex $v$ whose second out-neighborhood has at least as many vertices as its first out-neighborhood?\n\n$$\\lvert N^{++}(v)\\rvert \\ge \\lvert N^{+}(v)\\rvert.$$",
@@ -35,7 +23,43 @@
           "title": "西摩第二邻域猜想",
           "value": "这一目标保留任意非空有限定向图上的局部扩张命题，并明确按最短有向距离为二的不同顶点计数，便于核验覆盖完整范围的证明。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "空图排除，单点与无弧图两侧为零。允许等号。任意有直达弧的终点在第二邻域排除，多个中间点通往同一终点只计一次。",
+        "correspondence": {
+          "conclusion": "每个合法图都要求存在同一个顶点，其第一出邻域的自然数基数小于等于第二出邻域。定理结论与题面倒写的比较方向一致。",
+          "correspondence": "从上游到冻结目标，把任意关系装入 Digraph 并以经典逻辑补上关系可判定。反向取上游图的邻接，并将 IsOriented 两项拆开。成员谓词相同使两边的基数及见证条件一致，关系的不同判定实例不改变集合成员。",
+          "definitions": "用上游 Digraph 的邻接字段作为冻结关系，由冻结关系也可构成上游的 Digraph。两边都从全体顶点中筛出一步可达的终点和最短有向距离恰为二的终点。",
+          "hypotheses": "有限、非空、无自环、无相反弧逐一保留。合取改为连续的两个前提，上游邻接可判定参数在冻结目标里由 classical 提供。",
+          "reviewer": "site-review-WIxIpP0C0qYVYNdWjD7ctTFIxb0rYCtH-p4iDf3jS_g",
+          "scope": "核对主猜想与其否定。肯定需要所有合法图各有见证，否定需要一个合法图的每个顶点都失败。固定源另列的锦标赛、最小出度至多六、常数比例下界及汇点条目是不同范围的结果。",
+          "source_statement": "Formal Conjectures 固定提交第 59 至 69 行询问任意非空有限定向图是否有第二出邻域至少一样大的顶点。Sullivan 固定版第三节猜想 3.1 提供独立的原问依据，定义节补明有限与距离约定。"
+        },
+        "dependencies": "冻结目标只导入 Mathlib，使用有限集合、类型实例、经典可判定性与自然数次序。OpenAI 固定定理和两篇书面证明提供外部数学依据。",
+        "domains": "任意有限、非空的顶点集和其上的定向邻接关系，允许缺边和不连通。任意数学有限顶点集均可沿有限编号双射表示，Lean 的 Type 宇宙和可判等实例足以表达该范围。",
+        "evidence": {
+          "audit_sha256": "ddf43ded8c6ea9c9a74f9766981c87ab623ae415f9bf6a134ae4b4cf65de1542",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bb31149244de968ba84f0cb220654ef47863f23bde5c01f61bc68fca1392b217"
+        },
+        "nonvacuity": "有向三角形满足前提，三个顶点的两级出邻域各有一个成员。三顶点传递锦标赛的源点不满足比较，汇点满足，显示存在量词确实影响结论。",
+        "preparer": "site-publication-3fb03d480153830e212a5185c843613e59e99ff0",
+        "reviewer": "site-review-WIxIpP0C0qYVYNdWjD7ctTFIxb0rYCtH-p4iDf3jS_g",
+        "source_sha256": "538da375bce82b16caac6e88feb71b77a4fff40c2f15487844a014ceb3342e1e",
+        "target_digest": "7442556b160faf45388a25055e7dbf6b4349a4a75f205a272c62303e9a567264"
+      },
+      "source": {
+        "authors": [
+          "Paul Seymour"
+        ],
+        "locator": "Dean and Latka, Congressus Numerantium 109, pages 73–80, zbMATH 0904.05034, author summary, second paragraph. Sullivan, arXiv:math/0605646v1, Section 3, Conjecture 3.1. Formal Conjectures, Seymour Second Neighborhood Conjecture, lines 45–69.",
+        "path": "README.md",
+        "prior_credit": "Paul Seymour posed the oriented-graph conjecture. Nathaniel Dean and Brenda J. Latka recorded it. Dean posed its tournament case, which David C. Fisher proved in 1996 and Frédéric Havet and Stéphan Thomassé proved by a different method in 2000. OpenAI provided a full written proof and a Lean formalization in 2026. Romain Bourneuf, Pierre Charbit, Samuel Coulomb and Stéphan Thomassé subsequently gave an alternative written proof that uses the OpenAI reduction.",
+        "revision": "3fb03d480153830e212a5185c843613e59e99ff0",
+        "sha256": "538da375bce82b16caac6e88feb71b77a4fff40c2f15487844a014ceb3342e1e"
+      },
+      "state": "ready",
+      "target_digest": "7442556b160faf45388a25055e7dbf6b4349a4a75f205a272c62303e9a567264"
     }
   }
 }
