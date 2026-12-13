@@ -9,5 +9,33 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-195254-AABA-SeymourSecondNeighborhoodConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "7442556b160faf45388a25055e7dbf6b4349a4a75f205a272c62303e9a567264",
+      "source": {
+        "revision": "2a887d97815b0d4845bd42d8d07ae4575fde788e",
+        "path": "README.md",
+        "sha256": "5ebd98ddafa4a43f780f046ef513d1816ef09c7af5cb6533a4574dcdca701844",
+        "authors": [
+          "Paul Seymour"
+        ],
+        "locator": "Dean and Latka, Congressus Numerantium 109, pages 73–80, zbMATH 0904.05034, author summary, second paragraph. Sullivan, arXiv:math/0605646v1, Section 3, Conjecture 3.1. Formal Conjectures, Seymour Second Neighborhood Conjecture, lines 45–69.",
+        "prior_credit": "Paul Seymour posed the oriented-graph conjecture. Nathaniel Dean and Brenda J. Latka recorded it. Dean posed its tournament case, which David C. Fisher proved in 1996 and Frédéric Havet and Stéphan Thomassé proved by a different method in 2000. OpenAI provided a full written proof and a Lean formalization in 2026. Romain Bourneuf, Pierre Charbit, Samuel Coulomb and Stéphan Thomassé subsequently gave an alternative written proof that uses the OpenAI reduction."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does every nonempty finite oriented graph contain a vertex $v$ whose second out-neighborhood has at least as many vertices as its first out-neighborhood?\n\n$$\\lvert N^{++}(v)\\rvert \\ge \\lvert N^{+}(v)\\rvert.$$",
+          "title": "Seymour’s Second Neighborhood Conjecture",
+          "value": "The target captures the general graph expansion statement and makes it possible to verify a full proof against the precise convention of counting distinct vertices at directed distance two."
+        },
+        "zh": {
+          "statement": "任意非空有限定向图是否都有一个顶点 $v$，使它的第二出邻域至少和第一出邻域一样大？\n\n$$\\lvert N^{++}(v)\\rvert \\ge \\lvert N^{+}(v)\\rvert.$$",
+          "title": "西摩第二邻域猜想",
+          "value": "这一目标保留任意非空有限定向图上的局部扩张命题，并明确按最短有向距离为二的不同顶点计数，便于核验覆盖完整范围的证明。"
+        }
+      }
+    }
+  }
 }
