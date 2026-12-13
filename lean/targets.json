@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "7442556b160faf45388a25055e7dbf6b4349a4a75f205a272c62303e9a567264",
       "source": {
-        "revision": "2a887d97815b0d4845bd42d8d07ae4575fde788e",
+        "revision": "3fb03d480153830e212a5185c843613e59e99ff0",
         "path": "README.md",
-        "sha256": "5ebd98ddafa4a43f780f046ef513d1816ef09c7af5cb6533a4574dcdca701844",
+        "sha256": "538da375bce82b16caac6e88feb71b77a4fff40c2f15487844a014ceb3342e1e",
         "authors": [
           "Paul Seymour"
         ],
